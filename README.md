@@ -10,9 +10,9 @@ These builds are not made, endorsed or supported by The Usual Suspects.
 
 ## Why
 
-We wanted to see whether Pulp could build something this ambitious without compromise. It also shows these plug-ins can be built on more than one framework. We don't plan to maintain them long term, but the source is here for anyone who wants to continue.
+We wanted to see whether Pulp could build something this ambitious without compromise. It also shows these plug-ins can be built on more than one framework. We likely won't plan to maintain them long term, but the source is here for anyone who wants to continue.
 
-Along the way this project brought RmlUi to Pulp, so gearmulator's skins are drawn unchanged through Pulp's Skia and Dawn graphics.
+Along the way this project inspired bringing RmlUi support to Pulp, so gearmulator's skins are supported.
 
 ## What's included
 
