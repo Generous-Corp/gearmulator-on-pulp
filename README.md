@@ -16,7 +16,7 @@ Along the way this project inspired bringing [RmlUi](https://mikke89.github.io/R
 
 ## What's included
 
-Audio Unit, VST3 and CLAP for macOS 13.4 or later, Apple Silicon and Intel.
+Signed and notarized Audio Unit, VST3 and CLAP for macOS 13.4 or later, Apple Silicon and Intel.
 
 - Instruments: Osirus, OsTIrus, Xenia, Vavra, JE8086, Jade, NodalRed2x
 - Effects: the FX versions of the synths, CandyVerb, DigiSpace, OL-3S, Triplex-R/D/X 330
