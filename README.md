@@ -1,6 +1,6 @@
 # gearmulator (Pulp)
 
-Unofficial builds of the gearmulator instruments and effects for macOS, made with [Pulp](https://github.com/Generous-Corp/pulp), an open-source audio plug-in framework (MIT license).
+**Unofficial** builds of the gearmulator instruments and effects for macOS, made with [Pulp](https://github.com/Generous-Corp/pulp), an open-source audio plug-in framework (MIT license).
 
 ## Thank you
 
