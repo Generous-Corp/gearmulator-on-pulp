@@ -1,18 +1,18 @@
 # gearmulator (Pulp)
 
-Unofficial builds of the gearmulator instruments and effects for macOS, made with Pulp, an open-source audio plug-in framework (MIT license).
+Unofficial builds of the gearmulator instruments and effects for macOS, made with [Pulp](https://github.com/Generous-Corp/pulp), an open-source audio plug-in framework (MIT license).
 
 ## Thank you
 
-gearmulator is the work of The Usual Suspects: faithful emulations of classic synthesizers, open source and beautifully made. All credit for the instruments and their sound goes to them. The official releases are the ones to use: https://github.com/dsp56300/gearmulator
+[gearmulator](https://github.com/dsp56300/gearmulator) is the work of [The Usual Suspects](https://theusualsuspects.io): faithful emulations of classic synthesizers, open source and beautifully made. All credit for the instruments and their sound goes to them. The official releases are the ones I would encourage most folks to use: https://github.com/dsp56300/gearmulator
 
-These builds are not made, endorsed or supported by The Usual Suspects.
+**These builds are not made, endorsed or supported by The Usual Suspects.**
 
 ## Why
 
-We wanted to see whether Pulp could build something this ambitious without compromise. It also shows these plug-ins can be built on more than one framework. We likely won't plan to maintain them long term, but the source is here for anyone who wants to continue.
+We wanted to see whether Pulp could build something ambitious without compromise. It also enables these plug-ins tp be built on more than one DSP framework. While we likely won't maintain them long term, but the source is here for anyone who wants to continue.
 
-Along the way this project inspired bringing RmlUi support to Pulp, so gearmulator's skins are supported.
+Along the way this project inspired bringing [RmlUi](https://mikke89.github.io/RmlUiDoc/) support to Pulp, so [gearmulator's skins](https://theusualsuspects.io/docs/rmlui-skinning) are supported.
 
 ## What's included
 
