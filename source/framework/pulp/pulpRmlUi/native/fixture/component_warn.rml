@@ -1,0 +1,9 @@
+<rml>
+<head>
+<style>
+body { width: 200dp; height: 100dp; background-color: #000000; }
+#box { width: not-a-length; height: 100dp; }
+</style>
+</head>
+<body id="Root"><div id="box"/></body>
+</rml>

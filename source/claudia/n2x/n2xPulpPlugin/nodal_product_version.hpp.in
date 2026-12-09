@@ -1,0 +1,3 @@
+#pragma once
+
+#define NODAL_PRODUCT_VERSION "@NODAL_PRODUCT_VERSION@"

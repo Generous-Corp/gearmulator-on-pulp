@@ -1,0 +1,13 @@
+<rml>
+<head>
+<style>
+@keyframes pulse {
+	0% { background-color: #ff0000; }
+	100% { background-color: #0000ff; }
+}
+body { width: 200dp; height: 100dp; background-color: #000000; }
+#box { position: absolute; left: 0dp; top: 0dp; width: 100dp; height: 100dp; background-color: #ff0000; animation: 1s linear infinite alternate pulse; }
+</style>
+</head>
+<body id="Root"><div id="box"/></body>
+</rml>

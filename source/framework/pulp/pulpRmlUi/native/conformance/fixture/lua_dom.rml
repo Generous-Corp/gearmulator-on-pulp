@@ -1,0 +1,17 @@
+<rml>
+	<head>
+		<script src="lua_dom_probe.lua"/>
+		<style>
+			body { width: 300px; height: 200px; }
+			div { display: block; }
+		</style>
+	</head>
+	<body id="Root" onshow="domProbe(document)">
+		<div id="parent">
+			<div id="box" data-x="7" style="width: 120px; height: 30px;"><div id="boxchild"/></div>
+		</div>
+		<div id="writes"/>
+		<div id="other" data-x="8" style="width: 60px; height: 10px;"><div id="otherchild"/><div/></div>
+		<div id="otherWrites"/>
+	</body>
+</rml>

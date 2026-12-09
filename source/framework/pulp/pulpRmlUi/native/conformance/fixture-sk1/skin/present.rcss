@@ -1,0 +1,9 @@
+@spritesheet sheet
+{
+	sheet_a: 0px 0px 10px 10px;
+	src: present.png;
+}
+/* image(commented_out_sprite) is not a reference */
+.a { decorator: image(sheet_a fill); }
+.b { decorator: image(undefined_sprite fill); }
+.c { background: url(url_gone.png); }

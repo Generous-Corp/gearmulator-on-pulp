@@ -1,0 +1,8 @@
+<rml>
+<head>
+<style>
+body { width: 200dp; height: 100dp; background-color: #202020; }
+</style>
+</head>
+<body id="Root" onframe=""></body>
+</rml>

@@ -1,0 +1,14 @@
+<rml>
+	<!-- LUA-lifecycle control: keeps 200 closures in a global, which outlive the document -->
+	<head>
+		<script>
+			leaked = leaked or {}
+			for i = 1, 200 do
+				local payload = string.rep("x", 32) .. i
+				leaked[#leaked + 1] = function() return payload end
+			end
+		</script>
+		<style>body { width: 200px; height: 100px; }</style>
+	</head>
+	<body id="Root"/>
+</rml>

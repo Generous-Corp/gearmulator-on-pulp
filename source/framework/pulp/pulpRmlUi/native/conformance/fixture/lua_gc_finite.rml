@@ -1,0 +1,10 @@
+<rml>
+	<!-- LUA-gc control: a finalizer that returns; reachable from a global, so it runs at lua_close -->
+	<head>
+		<script>
+			keepFinalized = setmetatable({}, { __gc = function() gcMark() end })
+		</script>
+		<style>body { width: 200px; height: 100px; }</style>
+	</head>
+	<body id="Root"/>
+</rml>

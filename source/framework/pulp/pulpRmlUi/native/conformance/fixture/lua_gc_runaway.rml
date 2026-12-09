@@ -1,0 +1,10 @@
+<rml>
+	<!-- LUA-gc: a finalizer that never returns; reachable from a global, so it runs at lua_close -->
+	<head>
+		<script>
+			keepRunaway = setmetatable({}, { __gc = function() gcMark(); while true do end end })
+		</script>
+		<style>body { width: 200px; height: 100px; }</style>
+	</head>
+	<body id="Root"/>
+</rml>

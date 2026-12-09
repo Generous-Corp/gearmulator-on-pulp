@@ -1,0 +1,545 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "GM_PULP_SDK_DIR": "$env{GM_PULP_SDK_DIR}",
+        "gearmulator_SYNTH_88EMU": "OFF",
+        "gearmulator_SYNTH_CANDYVERB": "OFF",
+        "gearmulator_SYNTH_DIGISPACE": "OFF",
+        "gearmulator_SYNTH_JADE": "OFF",
+        "gearmulator_SYNTH_JE8086": "OFF",
+        "gearmulator_SYNTH_NODALRED2X": "OFF",
+        "gearmulator_SYNTH_OL3S": "OFF",
+        "gearmulator_SYNTH_OSIRUS": "OFF",
+        "gearmulator_SYNTH_OSTIRUS": "OFF",
+        "gearmulator_SYNTH_SXX330": "OFF",
+        "gearmulator_SYNTH_VAVRA": "OFF",
+        "gearmulator_SYNTH_XENIA": "OFF",
+        "gearmulator_EXTRA_FRONTENDS": "source/framework/pulp/frontend.cmake",
+        "gearmulator_COMPONENT_DSPBRIDGE": "OFF",
+        "GM_PULP_SHARE_ORIGINAL_SETTINGS": "ON",
+        "gearmulator_BUILD_JUCEPLUGIN": "OFF",
+        "gearmulator_BUILD_JUCEPLUGIN_VST2": "OFF",
+        "gearmulator_BUILD_JUCEPLUGIN_VST3": "OFF",
+        "gearmulator_BUILD_JUCEPLUGIN_CLAP": "OFF",
+        "GM_PULP_NOJUCE_BINARYDATA": "ON"
+      }
+    },
+    {
+      "name": "arm64",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_OSX_ARCHITECTURES": "arm64"
+      }
+    },
+    {
+      "name": "x86_64",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_OSX_ARCHITECTURES": "x86_64",
+        "CMAKE_DISABLE_FIND_PACKAGE_plutovg": "ON"
+      }
+    },
+    {
+      "name": "candyverb-arm64",
+      "displayName": "candyverb (arm64)",
+      "inherits": [
+        "base",
+        "arm64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_CANDYVERB": "ON"
+      }
+    },
+    {
+      "name": "candyverb-x86_64",
+      "displayName": "candyverb (x86_64)",
+      "inherits": [
+        "base",
+        "x86_64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_CANDYVERB": "ON"
+      }
+    },
+    {
+      "name": "digispace-arm64",
+      "displayName": "digispace (arm64)",
+      "inherits": [
+        "base",
+        "arm64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_DIGISPACE": "ON"
+      }
+    },
+    {
+      "name": "digispace-x86_64",
+      "displayName": "digispace (x86_64)",
+      "inherits": [
+        "base",
+        "x86_64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_DIGISPACE": "ON"
+      }
+    },
+    {
+      "name": "jade-arm64",
+      "displayName": "jade (arm64)",
+      "inherits": [
+        "base",
+        "arm64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_JADE": "ON"
+      }
+    },
+    {
+      "name": "jade-x86_64",
+      "displayName": "jade (x86_64)",
+      "inherits": [
+        "base",
+        "x86_64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_JADE": "ON"
+      }
+    },
+    {
+      "name": "je8086-arm64",
+      "displayName": "je8086 (arm64)",
+      "inherits": [
+        "base",
+        "arm64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_JE8086": "ON"
+      }
+    },
+    {
+      "name": "je8086-x86_64",
+      "displayName": "je8086 (x86_64)",
+      "inherits": [
+        "base",
+        "x86_64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_JE8086": "ON"
+      }
+    },
+    {
+      "name": "nodalred2x-arm64",
+      "displayName": "nodalred2x (arm64)",
+      "inherits": [
+        "base",
+        "arm64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_NODALRED2X": "ON"
+      }
+    },
+    {
+      "name": "nodalred2x-x86_64",
+      "displayName": "nodalred2x (x86_64)",
+      "inherits": [
+        "base",
+        "x86_64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_NODALRED2X": "ON"
+      }
+    },
+    {
+      "name": "ol3s-arm64",
+      "displayName": "ol3s (arm64)",
+      "inherits": [
+        "base",
+        "arm64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_OL3S": "ON"
+      }
+    },
+    {
+      "name": "ol3s-x86_64",
+      "displayName": "ol3s (x86_64)",
+      "inherits": [
+        "base",
+        "x86_64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_OL3S": "ON"
+      }
+    },
+    {
+      "name": "osirus-arm64",
+      "displayName": "osirus (arm64)",
+      "inherits": [
+        "base",
+        "arm64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_OSIRUS": "ON"
+      }
+    },
+    {
+      "name": "osirus-x86_64",
+      "displayName": "osirus (x86_64)",
+      "inherits": [
+        "base",
+        "x86_64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_OSIRUS": "ON"
+      }
+    },
+    {
+      "name": "ostirus-arm64",
+      "displayName": "ostirus (arm64)",
+      "inherits": [
+        "base",
+        "arm64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_OSTIRUS": "ON"
+      }
+    },
+    {
+      "name": "ostirus-x86_64",
+      "displayName": "ostirus (x86_64)",
+      "inherits": [
+        "base",
+        "x86_64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_OSTIRUS": "ON"
+      }
+    },
+    {
+      "name": "sxx330-arm64",
+      "displayName": "sxx330 (arm64)",
+      "inherits": [
+        "base",
+        "arm64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_SXX330": "ON"
+      }
+    },
+    {
+      "name": "sxx330-x86_64",
+      "displayName": "sxx330 (x86_64)",
+      "inherits": [
+        "base",
+        "x86_64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_SXX330": "ON"
+      }
+    },
+    {
+      "name": "vavra-arm64",
+      "displayName": "vavra (arm64)",
+      "inherits": [
+        "base",
+        "arm64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_VAVRA": "ON"
+      }
+    },
+    {
+      "name": "vavra-x86_64",
+      "displayName": "vavra (x86_64)",
+      "inherits": [
+        "base",
+        "x86_64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_VAVRA": "ON"
+      }
+    },
+    {
+      "name": "xenia-arm64",
+      "displayName": "xenia (arm64)",
+      "inherits": [
+        "base",
+        "arm64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_XENIA": "ON"
+      }
+    },
+    {
+      "name": "xenia-x86_64",
+      "displayName": "xenia (x86_64)",
+      "inherits": [
+        "base",
+        "x86_64"
+      ],
+      "cacheVariables": {
+        "gearmulator_SYNTH_XENIA": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "candyverb-arm64",
+      "configurePreset": "candyverb-arm64",
+      "targets": [
+        "NativeCandyVerbMetal_AU",
+        "NativeCandyVerbMetal_CLAP",
+        "NativeCandyVerbMetal_VST3"
+      ]
+    },
+    {
+      "name": "candyverb-x86_64",
+      "configurePreset": "candyverb-x86_64",
+      "targets": [
+        "NativeCandyVerbMetal_AU",
+        "NativeCandyVerbMetal_CLAP",
+        "NativeCandyVerbMetal_VST3"
+      ]
+    },
+    {
+      "name": "digispace-arm64",
+      "configurePreset": "digispace-arm64",
+      "targets": [
+        "NativeDigiSpaceMetal_AU",
+        "NativeDigiSpaceMetal_CLAP",
+        "NativeDigiSpaceMetal_VST3"
+      ]
+    },
+    {
+      "name": "digispace-x86_64",
+      "configurePreset": "digispace-x86_64",
+      "targets": [
+        "NativeDigiSpaceMetal_AU",
+        "NativeDigiSpaceMetal_CLAP",
+        "NativeDigiSpaceMetal_VST3"
+      ]
+    },
+    {
+      "name": "jade-arm64",
+      "configurePreset": "jade-arm64",
+      "targets": [
+        "NativeJadeFxMetal_AU",
+        "NativeJadeFxMetal_CLAP",
+        "NativeJadeFxMetal_VST3",
+        "NativeJadeMetal_AU",
+        "NativeJadeMetal_CLAP",
+        "NativeJadeMetal_VST3"
+      ]
+    },
+    {
+      "name": "jade-x86_64",
+      "configurePreset": "jade-x86_64",
+      "targets": [
+        "NativeJadeFxMetal_AU",
+        "NativeJadeFxMetal_CLAP",
+        "NativeJadeFxMetal_VST3",
+        "NativeJadeMetal_AU",
+        "NativeJadeMetal_CLAP",
+        "NativeJadeMetal_VST3"
+      ]
+    },
+    {
+      "name": "je8086-arm64",
+      "configurePreset": "je8086-arm64",
+      "targets": [
+        "NativeJE8086FXMetal_AU",
+        "NativeJE8086FXMetal_CLAP",
+        "NativeJE8086FXMetal_VST3",
+        "NativeJE8086Metal_AU",
+        "NativeJE8086Metal_CLAP",
+        "NativeJE8086Metal_VST3"
+      ]
+    },
+    {
+      "name": "je8086-x86_64",
+      "configurePreset": "je8086-x86_64",
+      "targets": [
+        "NativeJE8086FXMetal_AU",
+        "NativeJE8086FXMetal_CLAP",
+        "NativeJE8086FXMetal_VST3",
+        "NativeJE8086Metal_AU",
+        "NativeJE8086Metal_CLAP",
+        "NativeJE8086Metal_VST3"
+      ]
+    },
+    {
+      "name": "nodalred2x-arm64",
+      "configurePreset": "nodalred2x-arm64",
+      "targets": [
+        "NativeNodalMetal_AU",
+        "NativeNodalMetal_CLAP",
+        "NativeNodalMetal_VST3"
+      ]
+    },
+    {
+      "name": "nodalred2x-x86_64",
+      "configurePreset": "nodalred2x-x86_64",
+      "targets": [
+        "NativeNodalMetal_AU",
+        "NativeNodalMetal_CLAP",
+        "NativeNodalMetal_VST3"
+      ]
+    },
+    {
+      "name": "ol3s-arm64",
+      "configurePreset": "ol3s-arm64",
+      "targets": [
+        "NativeOl3sMetal_AU",
+        "NativeOl3sMetal_CLAP",
+        "NativeOl3sMetal_VST3"
+      ]
+    },
+    {
+      "name": "ol3s-x86_64",
+      "configurePreset": "ol3s-x86_64",
+      "targets": [
+        "NativeOl3sMetal_AU",
+        "NativeOl3sMetal_CLAP",
+        "NativeOl3sMetal_VST3"
+      ]
+    },
+    {
+      "name": "osirus-arm64",
+      "configurePreset": "osirus-arm64",
+      "targets": [
+        "NativeOsirusFXMetal_AU",
+        "NativeOsirusFXMetal_CLAP",
+        "NativeOsirusFXMetal_VST3",
+        "NativeOsirusMetal_AU",
+        "NativeOsirusMetal_CLAP",
+        "NativeOsirusMetal_VST3"
+      ]
+    },
+    {
+      "name": "osirus-x86_64",
+      "configurePreset": "osirus-x86_64",
+      "targets": [
+        "NativeOsirusFXMetal_AU",
+        "NativeOsirusFXMetal_CLAP",
+        "NativeOsirusFXMetal_VST3",
+        "NativeOsirusMetal_AU",
+        "NativeOsirusMetal_CLAP",
+        "NativeOsirusMetal_VST3"
+      ]
+    },
+    {
+      "name": "ostirus-arm64",
+      "configurePreset": "ostirus-arm64",
+      "targets": [
+        "NativeOsTIrusFXMetal_AU",
+        "NativeOsTIrusFXMetal_CLAP",
+        "NativeOsTIrusFXMetal_VST3",
+        "NativeOsTIrusMetal_AU",
+        "NativeOsTIrusMetal_CLAP",
+        "NativeOsTIrusMetal_VST3"
+      ]
+    },
+    {
+      "name": "ostirus-x86_64",
+      "configurePreset": "ostirus-x86_64",
+      "targets": [
+        "NativeOsTIrusFXMetal_AU",
+        "NativeOsTIrusFXMetal_CLAP",
+        "NativeOsTIrusFXMetal_VST3",
+        "NativeOsTIrusMetal_AU",
+        "NativeOsTIrusMetal_CLAP",
+        "NativeOsTIrusMetal_VST3"
+      ]
+    },
+    {
+      "name": "sxx330-arm64",
+      "configurePreset": "sxx330-arm64",
+      "targets": [
+        "NativeTriplexD330Metal_AU",
+        "NativeTriplexD330Metal_CLAP",
+        "NativeTriplexD330Metal_VST3",
+        "NativeTriplexR330Metal_AU",
+        "NativeTriplexR330Metal_CLAP",
+        "NativeTriplexR330Metal_VST3",
+        "NativeTriplexX330Metal_AU",
+        "NativeTriplexX330Metal_CLAP",
+        "NativeTriplexX330Metal_VST3"
+      ]
+    },
+    {
+      "name": "sxx330-x86_64",
+      "configurePreset": "sxx330-x86_64",
+      "targets": [
+        "NativeTriplexD330Metal_AU",
+        "NativeTriplexD330Metal_CLAP",
+        "NativeTriplexD330Metal_VST3",
+        "NativeTriplexR330Metal_AU",
+        "NativeTriplexR330Metal_CLAP",
+        "NativeTriplexR330Metal_VST3",
+        "NativeTriplexX330Metal_AU",
+        "NativeTriplexX330Metal_CLAP",
+        "NativeTriplexX330Metal_VST3"
+      ]
+    },
+    {
+      "name": "vavra-arm64",
+      "configurePreset": "vavra-arm64",
+      "targets": [
+        "NativeVavraFXMetal_AU",
+        "NativeVavraFXMetal_CLAP",
+        "NativeVavraFXMetal_VST3",
+        "NativeVavraMetal_AU",
+        "NativeVavraMetal_CLAP",
+        "NativeVavraMetal_VST3"
+      ]
+    },
+    {
+      "name": "vavra-x86_64",
+      "configurePreset": "vavra-x86_64",
+      "targets": [
+        "NativeVavraFXMetal_AU",
+        "NativeVavraFXMetal_CLAP",
+        "NativeVavraFXMetal_VST3",
+        "NativeVavraMetal_AU",
+        "NativeVavraMetal_CLAP",
+        "NativeVavraMetal_VST3"
+      ]
+    },
+    {
+      "name": "xenia-arm64",
+      "configurePreset": "xenia-arm64",
+      "targets": [
+        "NativeXeniaFXMetal_AU",
+        "NativeXeniaFXMetal_CLAP",
+        "NativeXeniaFXMetal_VST3",
+        "NativeXeniaMetal_AU",
+        "NativeXeniaMetal_CLAP",
+        "NativeXeniaMetal_VST3"
+      ]
+    },
+    {
+      "name": "xenia-x86_64",
+      "configurePreset": "xenia-x86_64",
+      "targets": [
+        "NativeXeniaFXMetal_AU",
+        "NativeXeniaFXMetal_CLAP",
+        "NativeXeniaFXMetal_VST3",
+        "NativeXeniaMetal_AU",
+        "NativeXeniaMetal_CLAP",
+        "NativeXeniaMetal_VST3"
+      ]
+    }
+  ]
+}

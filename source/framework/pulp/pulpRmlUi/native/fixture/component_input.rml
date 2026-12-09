@@ -1,0 +1,16 @@
+<rml>
+<head>
+<style>
+body { width: 300dp; height: 200dp; background-color: #101010; font-family: sans-serif; }
+#box { position: absolute; left: 0dp; top: 0dp; width: 100dp; height: 100dp; background-color: #ff0000; }
+#field { position: absolute; left: 120dp; top: 10dp; width: 160dp; height: 24dp; background-color: #303030; }
+#scroller { display: block; position: absolute; left: 120dp; top: 60dp; width: 160dp; height: 100dp; overflow-y: scroll; }
+#tall { display: block; width: 100dp; height: 2000dp; background-color: #204020; }
+</style>
+</head>
+<body id="Root">
+<div id="box"/>
+<input id="field" type="text" value=""/>
+<div id="scroller"><div id="tall"/></div>
+</body>
+</rml>

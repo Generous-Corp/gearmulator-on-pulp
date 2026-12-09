@@ -1,0 +1,14 @@
+<rml>
+	<head>
+		<script src="lua_error_funcs.lua"/>
+		<style>
+			body { width: 300px; height: 100px; }
+			div { display: block; width: 50px; height: 20px; }
+		</style>
+	</head>
+	<body id="Root">
+		<div id="boom" onclick="explode()"/>
+		<div id="fine" onclick="fineRan = true"/>
+		<div id="alive" onclick="aliveClicks = (aliveClicks or 0) + 1"/>
+	</body>
+</rml>

@@ -1,0 +1,9 @@
+<rml>
+<head>
+<style>
+body { width: 2275dp; height: 1197dp; background-color: #000000; }
+#label { position: absolute; left: 10dp; top: 10dp; font-family: LatoLatin; font-size: 28dp; }
+</style>
+</head>
+<body id="Root"><div id="label">Label</div></body>
+</rml>

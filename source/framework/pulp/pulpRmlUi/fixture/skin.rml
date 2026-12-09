@@ -1,0 +1,28 @@
+<rml>
+  <head>
+    <link type="text/rcss" href="skin.rcss" />
+    <script src="skin.lua" />
+  </head>
+  <body onload="PulpBootstrap.Mark(document)">
+    <div id="panel" data-model="partCurrent" data-attr-title="Cutoff" data-attr-lfo2="Lfo2Dest_value">
+      <knob id="cutoff" param="Cutoff" data-event-click="partCurrent.Cutoff = 0.5" />
+      <button id="sync" param="Sync" data-event-click="partCurrent.Sync = 1"><buttonhittest id="sync-hit" /></button>
+      <button id="direct-write" data-event-click="Lfo2Dest_value = 4" />
+      <combo id="wave" param="Waveform" />
+      <button id="main-tab" tabbutton="main" tabgroup="pages" />
+      <canvas id="canvas" />
+      <list id="list"><listentry id="list-entry" /></list>
+      <splitter id="splitter" />
+      <strokes id="strokes" />
+      <tree id="tree"><treenode id="tree-node" /></tree>
+      <button id="lua-button" onclick="PulpBootstrap.Click(event,document)" />
+      <combotext id="wave-text" />
+    </div>
+    <div id="patch-contract" data-model="patchmanager"
+         data-attr-patch-name="patchName"
+         data-attr-patch-source="patchDatasource"
+         data-attr-patch-categories="patchCategories"
+         data-attr-patch-tags="patchTags"
+         data-attr-patch-status="status" />
+  </body>
+</rml>

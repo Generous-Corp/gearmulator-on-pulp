@@ -1,0 +1,13 @@
+<rml>
+	<head>
+		<style>
+			body { width: 300px; height: 100px; }
+			#box { display: block; width: 120px; height: 40px; }
+		</style>
+	</head>
+	<body id="Root"
+		onload="loadWidth = document:GetElementById('box').offset_width"
+		onshow="showWidth = document:GetElementById('box').offset_width">
+		<div id="box"/>
+	</body>
+</rml>

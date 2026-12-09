@@ -1,0 +1,15 @@
+<rml>
+	<!-- LUA-doc control: lua_doc.rml with `document` shadowed by nil at every site -->
+	<head>
+		<script>
+			local document = nil
+			headDocType = type(document)
+			document:SetAttribute("data-head", "1")
+		</script>
+		<script src="lua_doc_nil_external.lua"/>
+		<style>body { width: 200px; height: 100px; }</style>
+	</head>
+	<body id="Root" onload="local document = nil; handlerDocType = type(document); document:GetElementById('target'):SetAttribute('data-handler', '1')">
+		<div id="target"/>
+	</body>
+</rml>

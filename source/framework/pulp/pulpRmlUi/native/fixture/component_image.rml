@@ -1,0 +1,11 @@
+<rml>
+<head>
+<style>
+body { width: 200px; height: 100px; background-color: #000000; margin: 0; }
+#pic { position: absolute; left: 0px; top: 0px; width: 100px; height: 100px; }
+</style>
+</head>
+<body>
+<img id="pic" src="component_red.png"/>
+</body>
+</rml>

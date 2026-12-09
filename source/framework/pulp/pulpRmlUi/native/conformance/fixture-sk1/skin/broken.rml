@@ -1,0 +1,11 @@
+<rml>
+	<head>
+		<link type="text/rcss" href="present.rcss"/>
+		<link type="text/rcss" href="absent.rcss"/>
+	</head>
+	<body id="Root" style="width: 100dp; height: 100dp; decorator: image(inline_gone.png);">
+		<img src="present.png"/>
+		<img src="absent.png" data-class-off="a &lt;= 1 &amp;&amp; b >= 2"/>
+		<template src="no_such_template"/>
+	</body>
+</rml>

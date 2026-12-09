@@ -1,0 +1,19 @@
+{
+ "fork_sha": "3d363068",
+ "files": {
+  "framework/juce/jucePluginLib/parameterlocking.cpp": "9333ed82788e24c21d412094dc2a71764410ac78074594066241adf434734dc7",
+  "framework/juce/jucePluginLib/parameterlocking.h": "f47fb9e26b04191f4ee2fab656720ddb3e82c0590432d317ffb99b3e71ed8c84",
+  "framework/juce/jucePluginLib/parameterlink.cpp": "607543340b3432b30f0724b5cf99c6cc4fdbd5bf4a71c9e8d44adbda36bfc18e",
+  "framework/juce/jucePluginLib/parameterlink.h": "cdfd60ddd61c4f73d151ee94d737d216168a462e58b3669c636d8ab31c754c9c",
+  "framework/juce/jucePluginLib/parameterlinks.cpp": "5935083c9c01fa8825c215050e5b5376168abcfcd4d3b1a8d4f7cb6d0e22337c",
+  "framework/juce/jucePluginLib/parameterlinks.h": "f9f1fe74d627c6dbf08f1626f6634a24d86bd1594c756d7c2f6c2f85275c77c6",
+  "framework/juce/jucePluginLib/parameterregion.cpp": "223bc24daf3cab8e026ecb0d8e9d4e986fcdfbecf00423279eecc1ae586ccc38",
+  "framework/juce/jucePluginLib/parameterregion.h": "173bb843df0a81d8df5d42bfa48c0b03655faa90188809182a247dfbc6886d73",
+  "framework/juce/jucePluginLib/clipboard.cpp": "ee4bf00fb02edaca53798ec1e066e0c2646c502385d53be773ecc9f61e7100ea",
+  "framework/juce/jucePluginLib/clipboard.h": "adf619ffe50c88f958282fd511f4b3ccc8bbdf071590dc3977a783fae3884a53",
+  "framework/juce/jucePluginEditorLib/pluginEditor.cpp": "edd7495ff3415a33e9c95a5679a378f442296d13622276343b453beeb9c1d819",
+  "framework/juce/jucePluginEditorLib/pluginEditorState.cpp": "8c553abe5389c328d0f2d60d1d0a3abf833445dbc52123eb621c7025c1898465",
+  "claudia/n2x/n2xJucePlugin/n2xController.cpp": "f7e9c172e6d8718962e27e6d123f21dddf76abad69dbb002247012518aa09a80",
+  "claudia/n2x/n2xJucePlugin/parameterDescriptions_n2x.json": "e1789a7d26f520e49372beec31f702d96283ba475787699f32da54a1f2e08e55"
+ }
+}

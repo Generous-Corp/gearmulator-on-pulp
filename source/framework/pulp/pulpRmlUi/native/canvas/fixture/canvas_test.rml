@@ -1,0 +1,12 @@
+<rml>
+  <head>
+    <script src="canvas_paint.lua" />
+    <style>
+      body { margin: 0; width: 200px; height: 120px; }
+      canvas { display: block; width: 200px; height: 120px; }
+    </style>
+  </head>
+  <body onload="attachCanvas(document)">
+    <canvas id="canvas" />
+  </body>
+</rml>

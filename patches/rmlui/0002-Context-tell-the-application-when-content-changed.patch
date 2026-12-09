@@ -1,0 +1,221 @@
+Context: tell the application when something changed for the next Update()
+
+An application that updates RmlUi on demand has no way to learn that a script, a device
+callback or a data model write changed the document: Context::RequestNextUpdate() is only
+called by RmlUi for animations, scrolling and a few widgets, so such changes wait for the
+application's own idle update. Context::SetContentChangedCallback() registers a function that
+Context::NotifyContentChanged() calls when a layout, a style property, a definition (class,
+pseudo-class, id) or a data model variable is dirtied. It is not called from inside
+Context::Update(), which dirties as it computes. Carried by gearmulator on Pulp; offered
+upstream to RmlUi.
+
+---
+diff --git a/Include/RmlUi/Core/Context.h b/Include/RmlUi/Core/Context.h
+index 973bc3f1..ff917ac6 100644
+--- a/Include/RmlUi/Core/Context.h
++++ b/Include/RmlUi/Core/Context.h
+@@ -295,6 +295,15 @@ public:
+ 	/// The context stores the lowest requested timestamp, which can later be retrieved using GetNextUpdateDelay().
+ 	/// @param[in] delay Maximum time until next update.
+ 	void RequestNextUpdate(double delay);
++
++	/// Sets a function that is called when something changed that the next Update() has work for: a layout, a style
++	/// property, a class or pseudo-class, a data model variable. It is not called for changes made by Update() itself,
++	/// and it may be called from any thread that changes the document, once per change, so it should be cheap and
++	/// coalesce. An application that only updates on demand uses it to request the update, instead of looking for
++	/// changes on a timer.
++	void SetContentChangedCallback(Function<void()> callback);
++	/// Calls the content changed callback, unless the context is in Update().
++	void NotifyContentChanged();
+ 	/// Get the max delay until Update() and Render() should get called again. An application can choose to only call
+ 	/// update and render once the time has elapsed, but there's no harm in doing so more often. The returned value can
+ 	/// be infinity, in which case Update() should be invoked after user input was received. A value of 0 means "render
+@@ -392,6 +401,9 @@ private:
+ 	// See RequestNextUpdate() and NextUpdateRequested() for details.
+ 	double next_update_timeout = 0;
+ 
++	Function<void()> content_changed_callback;
++	bool in_update = false;
++
+ 	// Internal callback for when an element is detached or removed from the hierarchy.
+ 	void OnElementDetach(Element* element);
+ 	// Internal callback for when a new element gains focus.
+diff --git a/Source/Core/Context.cpp b/Source/Core/Context.cpp
+index 8e25b42f..be9f6af3 100644
+--- a/Source/Core/Context.cpp
++++ b/Source/Core/Context.cpp
+@@ -178,6 +178,13 @@ bool Context::Update()
+ {
+ 	RMLUI_ZoneScoped;
+ 
++	// changes made by the update itself (computed values, layout, animations) are not changes to be told of
++	struct UpdateScope {
++		bool& flag;
++		explicit UpdateScope(bool& f) : flag(f) { flag = true; }
++		~UpdateScope() { flag = false; }
++	} update_scope(in_update);
++
+ 	next_update_timeout = std::numeric_limits<double>::infinity();
+ 
+ 	if (scroll_controller->Update(mouse_position, density_independent_pixel_ratio))
+@@ -883,7 +890,10 @@ DataModelConstructor Context::CreateDataModel(const String& name, DataTypeRegist
+ 	auto result = data_models.emplace(name, MakeUnique<DataModel>(GetCoreInstance(), data_type_register));
+ 	bool inserted = result.second;
+ 	if (inserted)
++	{
++		result.first->second->SetContext(this);
+ 		return DataModelConstructor(result.first->second.get());
++	}
+ 
+ 	Log::Message(core_instance, Log::LT_ERROR, "Data model name '%s' already exists.", name.c_str());
+ 	return DataModelConstructor();
+@@ -1415,6 +1425,17 @@ void Context::RequestNextUpdate(double delay)
+ 	next_update_timeout = Math::Min(next_update_timeout, delay);
+ }
+ 
++void Context::SetContentChangedCallback(Function<void()> callback)
++{
++	content_changed_callback = std::move(callback);
++}
++
++void Context::NotifyContentChanged()
++{
++	if (!in_update && content_changed_callback)
++		content_changed_callback();
++}
++
+ double Context::GetNextUpdateDelay() const
+ {
+ 	return next_update_timeout;
+diff --git a/Source/Core/DataModel.cpp b/Source/Core/DataModel.cpp
+index f663dde5..0d918bca 100644
+--- a/Source/Core/DataModel.cpp
++++ b/Source/Core/DataModel.cpp
+@@ -27,6 +27,7 @@
+  */
+ 
+ #include "DataModel.h"
++#include "../../Include/RmlUi/Core/Context.h"
+ #include "../../Include/RmlUi/Core/DataTypeRegister.h"
+ #include "../../Include/RmlUi/Core/Element.h"
+ #include "DataController.h"
+@@ -351,6 +352,8 @@ void DataModel::DirtyVariable(const String& variable_name)
+ 	RMLUI_ASSERTMSG(LegalVariableName(variable_name) == nullptr, "Illegal variable name provided. Only top-level variables can be dirtied.");
+ 	RMLUI_ASSERTMSG(variables.count(variable_name) == 1, "In DirtyVariable: Variable name not found among added variables.");
+ 	dirty_variables.emplace(variable_name);
++	if (context)
++		context->NotifyContentChanged();
+ }
+ 
+ bool DataModel::IsVariableDirty(const String& variable_name) const
+@@ -366,6 +369,8 @@ void DataModel::DirtyAllVariables()
+ 	{
+ 		dirty_variables.emplace(variable.first);
+ 	}
++	if (context)
++		context->NotifyContentChanged();
+ }
+ 
+ bool DataModel::CallTransform(const String& name, const VariantList& arguments, Variant& out_result) const
+diff --git a/Source/Core/DataModel.h b/Source/Core/DataModel.h
+index 04c3dd84..20bb61cc 100644
+--- a/Source/Core/DataModel.h
++++ b/Source/Core/DataModel.h
+@@ -39,6 +39,7 @@ namespace Rml {
+ 
+ class DataViews;
+ class DataControllers;
++class Context;
+ class DataVariable;
+ class Element;
+ class FuncDefinition;
+@@ -66,6 +67,9 @@ public:
+ 	DataVariable GetVariable(const DataAddress& address) const;
+ 	bool GetVariableInto(const DataAddress& address, Variant& out_value) const;
+ 
++	// The context that is told when a variable is dirtied (Context::NotifyContentChanged).
++	void SetContext(Context* in_context) { context = in_context; }
++
+ 	void DirtyVariable(const String& variable_name);
+ 	bool IsVariableDirty(const String& variable_name) const;
+ 	void DirtyAllVariables();
+@@ -84,6 +88,7 @@ public:
+ 
+ 	CoreInstance& GetCoreInstance() const { return core_instance; }
+ private:
++	Context* context = nullptr;
+ 	CoreInstance& core_instance;
+ 
+ 	UniquePtr<DataViews> views;
+diff --git a/Source/Core/Element.cpp b/Source/Core/Element.cpp
+index 6203bb0c..455a197c 100644
+--- a/Source/Core/Element.cpp
++++ b/Source/Core/Element.cpp
+@@ -1984,7 +1984,11 @@ void Element::OnChildRemove(Element* /*child*/) {}
+ void Element::DirtyLayout()
+ {
+ 	if (Element* document = GetOwnerDocument())
++	{
+ 		document->DirtyLayout();
++		if (Context* context = GetContext())
++			context->NotifyContentChanged();
++	}
+ }
+ 
+ bool Element::IsLayoutDirty()
+@@ -2488,6 +2492,9 @@ void Element::DirtyStackingContext()
+ 
+ void Element::DirtyDefinition(DirtyNodes dirty_nodes)
+ {
++	if (Context* context = GetContext())
++		context->NotifyContentChanged();
++
+ 	switch (dirty_nodes)
+ 	{
+ 	case DirtyNodes::Self: dirty_definition = true; break;
+diff --git a/Source/Core/ElementStyle.cpp b/Source/Core/ElementStyle.cpp
+index 5e4278a2..286ab97e 100644
+--- a/Source/Core/ElementStyle.cpp
++++ b/Source/Core/ElementStyle.cpp
+@@ -443,6 +443,7 @@ float ElementStyle::ResolveRelativeLength(NumericValue value, RelativeTarget rel
+ void ElementStyle::DirtyInheritedProperties()
+ {
+ 	dirty_properties |= element->GetCoreInstance().styleSheetSpecification->GetRegisteredInheritedProperties();
++	NotifyContentChanged();
+ }
+ 
+ void ElementStyle::DirtyPropertiesWithUnits(Units units)
+@@ -501,11 +502,19 @@ PropertiesIterator ElementStyle::Iterate() const
+ void ElementStyle::DirtyProperty(PropertyId id)
+ {
+ 	dirty_properties.Insert(id);
++	NotifyContentChanged();
+ }
+ 
+ void ElementStyle::DirtyProperties(const PropertyIdSet& properties)
+ {
+ 	dirty_properties |= properties;
++	NotifyContentChanged();
++}
++
++void ElementStyle::NotifyContentChanged() const
++{
++	if (Context* context = element->GetContext())
++		context->NotifyContentChanged();
+ }
+ 
+ PropertyIdSet ElementStyle::ComputeValues(Style::ComputedValues& values, const Style::ComputedValues* parent_values,
+diff --git a/Source/Core/ElementStyle.h b/Source/Core/ElementStyle.h
+index 56ad71de..588a163c 100644
+--- a/Source/Core/ElementStyle.h
++++ b/Source/Core/ElementStyle.h
+@@ -131,6 +131,9 @@ public:
+ 	/// Dirties all properties with any of the given units (OR-ed together) on the current element and recursively on all children.
+ 	void DirtyPropertiesWithUnitsRecursive(Units units);
+ 
++	/// Tells the element's context that something changed for the next update (not during the update itself).
++	void NotifyContentChanged() const;
++
+ 	/// Returns true if any properties are dirty such that computed values need to be recomputed
+ 	bool AnyPropertiesDirty() const;
+ 

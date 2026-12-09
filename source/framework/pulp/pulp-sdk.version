@@ -1,0 +1,19 @@
+# The released Pulp SDK the fork's Pulp lane builds against: the one place this is recorded.
+# Configure (cmake/PulpNativeFromSource.cmake) refuses any other SDK: the version, the source commit and the
+# release provenance must match. Install it from the release tarball (pulp-sdk-darwin-arm64.tar.gz, sha below)
+# and pass its pulp-sdk folder as GM_PULP_SDK_DIR. A Pulp fix reaches the fork as: clean-author PR, released
+# SDK, then this file; never a patched SDK copy.
+version=1.287.5
+source=8887128ccde2589ab8733daa3254ab40f4c79de2
+tarball=pulp-sdk-darwin-arm64.tar.gz
+tarball_sha256=dd3af20627616f83e0488653dde61cc86b2ec2e610fd77b801392b6eb2378eff
+# The same release's Intel tarball, for the x86_64 slice of a universal bundle (the release builder downloads it,
+# checks this sha256 and passes its pulp-sdk folder as GM_PULP_SDK_DIR for the x86_64 configure).
+tarball_x64=pulp-sdk-darwin-x64.tar.gz
+tarball_x64_sha256=42121c9df0c5f9a234e37f9f4d353dcf8f4d228344eb81a608fa04b53d78649f
+# The same release's tarballs for the other platforms (SHA256SUMS of the release). tarball= above is darwin-arm64.
+tarball_sha256_darwin_x64=42121c9df0c5f9a234e37f9f4d353dcf8f4d228344eb81a608fa04b53d78649f
+tarball_sha256_linux_x64=501c23cdbacee89ad1f834a315224a31791146ae126ae3ae1695c03d9a394583
+tarball_sha256_linux_arm64=543c7b952a594ea00606fcf1b492ff0365455ac19c1165f8fa4a31eb31244c10
+tarball_sha256_windows_x64=876c799a470df6ecf95c4464ccc74c5f087d83cf4e441c71bae191d9abba3d97
+tarball_sha256_windows_arm64=a4bac7e55aff7f4e1447a103e63e535a17c7ee3eed48ab9b8a09402c00c8d7e6

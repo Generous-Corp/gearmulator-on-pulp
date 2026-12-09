@@ -1,0 +1,7 @@
+<rml>
+	<head>
+		<script src="lua_sandbox_probe.lua"/>
+		<style>body { width: 200px; height: 100px; }</style>
+	</head>
+	<body id="Root"/>
+</rml>

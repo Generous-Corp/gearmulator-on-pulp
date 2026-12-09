@@ -1,0 +1,12 @@
+<rml>
+<head>
+<style>
+body { width: 200dp; height: 100dp; background-color: #000000; }
+body.tall { height: 150dp; }
+#box { position: absolute; left: 0dp; top: 0dp; width: 100dp; height: 100dp; background-color: #ff0000; }
+#pic { display: none; position: absolute; left: 100dp; top: 100dp; width: 50dp; height: 50dp; }
+body.tall #pic { display: block; }
+</style>
+</head>
+<body id="Root"><div id="box"/><img id="pic" src="component_red.png"/></body>
+</rml>

@@ -1,0 +1,8 @@
+<rml>
+	<!-- LUA-order control: a document that does reference lua_order_unused.lua -->
+	<head>
+		<script src="lua_order_unused.lua"/>
+		<style>body { width: 200px; height: 100px; }</style>
+	</head>
+	<body id="Root"/>
+</rml>

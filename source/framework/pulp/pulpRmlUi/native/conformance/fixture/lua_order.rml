@@ -1,0 +1,9 @@
+<rml>
+	<head>
+		<script>orderLog = (orderLog or "") .. "A"</script>
+		<script src="lua_order_b.lua"/>
+		<script>orderLog = (orderLog or "") .. "C"</script>
+		<style>body { width: 200px; height: 100px; }</style>
+	</head>
+	<body id="Root"/>
+</rml>

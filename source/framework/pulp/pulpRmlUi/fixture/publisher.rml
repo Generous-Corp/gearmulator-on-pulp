@@ -1,0 +1,28 @@
+<rml>
+  <body>
+    <div id="part" data-model="partCurrent"
+         data-attr-data-part="part"
+         data-attr-data-lfo="Lfo2Dest_value"
+         data-attr-data-lfo-text="Lfo2Dest_text"
+         data-attr-data-lfo-min="Lfo2Dest_min"
+         data-attr-data-lfo-max="Lfo2Dest_max"
+         data-attr-data-lfo-default="Lfo2Dest_default" />
+    <button id="write" data-event-click="partCurrent.Lfo2Dest_value = 4" />
+    <button id="bare-write" data-event-click="Lfo2Dest_value = 3" />
+    <button id="wrong-part-write" data-event-click="part0.Lfo2Dest_value = 2" />
+    <button id="lfo2-action" param="Lfo2Dest" isToggle="1" valueOn="4" />
+    <button id="lfo2-zero" param="Lfo2Dest" isToggle="1" valueOn="0" />
+    <button id="PresetNext" />
+    <button id="PresetPrev" />
+    <button id="UnknownAction" />
+    <button id="tab-main" tabbutton="main" tabgroup="pages" />
+    <button id="tab-bad-group" tabbutton="main" tabgroup="other" />
+    <button id="tab-unscoped" tabbutton="main" />
+    <div id="patch" data-model="patchmanager"
+         data-attr-data-name="patchName"
+         data-attr-data-source="patchDatasource"
+         data-attr-data-categories="patchCategories"
+         data-attr-data-tags="patchTags"
+         data-attr-data-status="status" />
+  </body>
+</rml>

@@ -1,0 +1,24 @@
+body {
+  width: 320dp;
+  height: 180dp;
+  background-color: #101820;
+}
+#panel {
+  width: 120dp;
+  height: 60dp;
+  margin: auto;
+  background-color: #20c878;
+}
+#cutoff {
+  frames: 128;
+  spriteprefix: knob_big_;
+  speed: 0.01;
+  speedScaleShift: 0.1;
+  speedScaleCtrl: 0.2;
+  speedScaleAlt: 0.5;
+}
+#sync {
+  isToggle: 1;
+  valueOn: 1;
+  valueOff: 0;
+}

@@ -1,0 +1,13 @@
+<rml>
+	<!-- LUA-gc: an unreachable finalizer that never returns, collected while a head script runs -->
+	<head>
+		<script>
+			setmetatable({}, { __gc = function() gcMark(); while true do end end })
+			collectgarbage()
+			collectgarbage()
+			midDone = true
+		</script>
+		<style>body { width: 200px; height: 100px; }</style>
+	</head>
+	<body id="Root"/>
+</rml>

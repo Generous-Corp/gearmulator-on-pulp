@@ -1,0 +1,13 @@
+<rml>
+	<head>
+		<script>
+			headDocType = type(document)
+			document:SetAttribute("data-head", "1")
+		</script>
+		<script src="lua_doc_external.lua"/>
+		<style>body { width: 200px; height: 100px; }</style>
+	</head>
+	<body id="Root" onload="handlerDocType = type(document); document:GetElementById('target'):SetAttribute('data-handler', '1')">
+		<div id="target"/>
+	</body>
+</rml>
